@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لروحي رناد ❤️</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --wine:#3b0a1a;
+    --deep-rose:#7a1530;
+    --rose:#c8283f;
+    --blush:#ffd9dd;
+    --cream:#fff6ef;
+    --gold:#d8ad4d;
+  }
+  *{box-sizing:border-box;}
+  html,body{
+    margin:0;padding:0;
+    min-height:100vh;
+    background:radial-gradient(ellipse at top, var(--deep-rose) 0%, var(--wine) 55%, #200610 100%);
+    font-family:'Cairo', sans-serif;
+    color:var(--cream);
+    overflow-x:hidden;
+    cursor:none;
+  }
+  /* heart cursor */
+  #cursor-heart{
+    position:fixed;
+    top:0;left:0;
+    width:26px;height:26px;
+    pointer-events:none;
+    z-index:9999;
+    transform:translate(-50%,-50%);
+    filter:drop-shadow(0 0 6px rgba(255,120,140,0.8));
+    transition:width .15s, height .15s;
+  }
+  .trail-heart{
+    position:fixed;
+    pointer-events:none;
+    z-index:9998;
+    width:14px;height:14px;
+    opacity:0.85;
+    will-change:transform, opacity;
+  }
+
+  .screen{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-direction:column;
+    padding:40px 20px;
+    position:relative;
+  }
+
+  /* floating ambient hearts */
+  .ambient-heart{
+    position:fixed;
+    bottom:-40px;
+    opacity:0.35;
+    pointer-events:none;
+    animation:floatUp linear infinite;
+    z-index:1;
+  }
+  @keyframes floatUp{
+    0%{transform:translateY(0) rotate(0deg);opacity:0;}
+    10%{opacity:.5;}
+    90%{opacity:.5;}
+    100%{transform:translateY(-110vh) rotate(20deg);opacity:0;}
+  }
+
+  /* GATE */
+  #gate{position:relative;z-index:5;text-align:center;width:100%;max-width:460px;}
+  .eyebrow{
+    font-size:13px;
+    letter-spacing:2px;
+    color:var(--gold);
+    margin-bottom:10px;
+    font-weight:600;
+  }
+  .gate-title{
+    font-family:'Aref Ruqaa', serif;
+    font-size:46px;
+    color:var(--cream);
+    margin:0 0 6px;
+    line-height:1.3;
+    text-shadow:0 2px 20px rgba(0,0,0,.4);
+  }
+  .gate-sub{
+    font-size:16px;
+    color:var(--blush);
+    opacity:.85;
+    margin-bottom:36px;
+  }
+  .heart-frame{
+    position:relative;
+    width:180px;height:160px;
+    margin:0 auto 30px;
+  }
+  .heart-frame svg{width:100%;height:100%;display:block;filter:drop-shadow(0 6px 20px rgba(200,40,63,.6));}
+  #pass-input{
+    position:absolute;
+    top:56%;left:50%;
+    transform:translate(-50%,-50%);
+    width:66%;
+    background:transparent;
+    border:none;
+    border-bottom:2px solid var(--cream);
+    text-align:center;
+    font-size:22px;
+    letter-spacing:6px;
+    color:var(--cream);
+    padding:6px 0;
+    outline:none;
+    font-family:'Cairo', sans-serif;
+  }
+  #pass-input::placeholder{color:rgba(255,255,255,.5);letter-spacing:2px;font-size:14px;}
+  #unlock-btn{
+    background:linear-gradient(135deg, var(--rose), var(--deep-rose));
+    border:none;
+    color:var(--cream);
+    padding:13px 42px;
+    font-size:16px;
+    font-weight:700;
+    border-radius:30px;
+    cursor:none;
+    box-shadow:0 8px 24px rgba(200,40,63,.45);
+    transition:transform .2s, box-shadow .2s;
+    font-family:'Cairo', sans-serif;
+  }
+  #unlock-btn:hover{transform:translateY(-2px) scale(1.03);box-shadow:0 12px 30px rgba(200,40,63,.6);}
+  #gate-error{
+    min-height:22px;
+    margin-top:14px;
+    color:#ffb3b3;
+    font-size:14px;
+  }
+
+  /* LETTER */
+  #letter-wrap{
+    display:block; 
+    position:relative;
+    z-index:5;
+    width:100%;
+    max-width:720px;
+    padding:60px 26px 100px;
+    text-align:center;
+  }
+  .to-line{
+    font-family:'Aref Ruqaa', serif;
+    font-size:34px;
+    color:var(--gold);
+    margin-bottom:6px;
+  }
+  .letter-card{
+    background:linear-gradient(160deg, rgba(255,255,255,.06), rgba(255,255,255,.02));
+    border:1px solid rgba(255,255,255,.15);
+    border-radius:22px;
+    padding:44px 34px;
+    backdrop-filter:blur(6px);
+    box-shadow:0 20px 60px rgba(0,0,0,.35);
+  }
+
+  /* خانة الصورة المضافة */
+  .photo-box {
+    width: 100%;
+    max-width: 320px;
+    margin: 0 auto 20px auto;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.3);
+  }
+  .photo-box img {
+    width: 100%;
+    display: block;
+    object-fit: cover;
+  }
+
+  /* خانة تاريخ أول اعتراف المضافة */
+  .date-box {
+    background: rgba(200, 40, 63, 0.15);
+    border: 1px dashed var(--gold);
+    color: var(--gold);
+    padding: 10px 15px;
+    border-radius: 12px;
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 30px;
+    display: inline-block;
+  }
+
+  .letter-card p{
+    font-size:19px;
+    line-height:2.1;
+    color:var(--cream);
+    margin:0 0 22px;
+  }
+  .signoff{
+    font-family:'Aref Ruqaa', serif;
+    font-size:28px;
+    color:var(--rose);
+    margin-top:10px;
+  }
+  .divider{
+    width:70px;height:2px;
+    background:var(--gold);
+    margin:26px auto;
+    opacity:.6;
+  }
+  .big-heart-final{
+    margin-top:30px;
+    width:70px;
+    animation:pulse 1.6s ease-in-out infinite;
+  }
+  @keyframes pulse{
+    0%,100%{transform:scale(1);}
+    50%{transform:scale(1.12);}
+  }
+  #music-btn{
+    position:fixed;
+    bottom:22px;
+    left:22px;
+    z-index:50;
+    width:52px;height:52px;
+    border-radius:50%;
+    border:1px solid rgba(255,255,255,.25);
+    background:linear-gradient(135deg, var(--rose), var(--deep-rose));
+    color:var(--cream);
+    font-size:20px;
+    cursor:none;
+    box-shadow:0 8px 22px rgba(0,0,0,.4);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    transition:transform .2s;
+  }
+  #music-btn:hover{transform:scale(1.08);}
+  #music-btn.playing{animation:pulse 1.4s ease-in-out infinite;}
+</style>
+</head>
+<body>
+
+<svg id="cursor-heart" viewBox="0 0 32 29.6" xmlns="http://www.w3.org/2000/svg">
+  <path fill="#ff5c72" d="M23.6,0c-3.4,0-6.3,2.1-7.6,5.1C14.7,2.1,11.8,0,8.4,0C3.8,0,0,3.8,0,8.4c0,4.5,3.2,8.2,7.5,12.1
+  c1.9,1.7,4,3.6,6.3,5.7l2.2,2l0-0.1l0,0.1l2.2-2c2.3-2.1,4.4-4,6.3-5.7c4.3-3.9,7.5-7.6,7.5-12.1C32,3.8,28.2,0,23.6,0z"/>
+</svg>
+
+<div class="screen" id="gate-screen">
+  <div id="gate">
+    <div class="eyebrow">لِـ رَنَاد</div>
+    <div class="gate-title">قُرّة عَيني ❤️</div>
+    <div class="gate-sub">القلب يعرف صاحبته... اكتبي المفتاح لتفتحي قلبي ❤️❤️</div>
+
+    <div class="heart-frame">
+      <svg viewBox="0 0 200 180" xmlns="http://www.w3.org/2000/svg">
+        <path d="M100 170 C40 130, 5 90, 5 55 C5 20, 35 0, 65 0 C85 0, 100 15, 100 15 C100 15, 115 0, 135 0 C165 0, 195 20, 195 55 C195 90, 160 130, 100 170 Z"
+          fill="#c8283f" opacity="0.9"/>
+      </svg>
+      <input type="password" id="pass-input" placeholder="••••••••" maxlength="20" autocomplete="off">
+    </div>
+
+    <button id="unlock-btn" onclick="tryUnlock()">انجزي افتحي</button>
+    <div id="gate-error"></div>
+  </div>
+</div>
+
+<div class="screen" id="letter-screen" style="display:none;">
+  <div id="letter-wrap">
+    <div class="to-line">إلى رَنَاد، حبيبة قلبي</div>
+    <div class="divider"></div>
+    <div class="letter-card">
+      
+      <!-- خانة منفصلة مخصصة للصورة -->
+      <div class="photo-box">
+        <img src="112.jpeg" alt="انا والكوتي موتي بتاعتي">
+      </div>
+
+      <!-- خانة منفصلة مخصصة للتاريخ والاعتراف -->
+      <div class="date-box">
+        🗓️ 14/3/2026  الساعة 12:44 أول مره اعترف بحبي ليكي  
+      </div>
+
+      <p>يا حبيبتي عايزك تحسي إني جنبك حتى في السكات.</p>
+      <p>سامحيني على أي حاجة زعلتك, مش عايز نفسي يبقى فيه مسافة بينا ولو دقيقة واحدة. أنتِ أهم من أي غلطة، وأغلى من أي خناقة.</p>
+      <p>فاكر أول ما اتقابلنا، وإزاي الدنيا بقت غير من ساعتها. وده اللي بيخليني أهدى وأصبر وأقرب منك، لأن اللي بينا أكبر من أي زعل عابر.</p>
+      <p>بيكون فيه اوقات كتير مش احسن حاجه وبكون مشدود وده غصب عني انا اسف يا روحي </p>
+      <div class="signoff">عمري مقدر ازعلك ولا اقدر علي زعلك بحبك اوي❤️</div>
+      <div class="signoff">❤️حمودي بيحبك اوي وبيموت فيكي️❤️</div>
+    </div>
+    <svg class="big-heart-final" viewBox="0 0 32 29.6" xmlns="http://www.w3.org/2000/svg">
+      <path fill="#ff5c72" d="M23.6,0c-3.4,0-6.3,2.1-7.6,5.1C14.7,2.1,11.8,0,8.4,0C3.8,0,0,3.8,0,8.4c0,4.5,3.2,8.2,7.5,12.1
+      c1.9,1.7,4,3.6,6.3,5.7l2.2,2l0-0.1l0,0.1l2.2-2c2.3-2.1,4.4-4,6.3-5.7c4.3-3.9,7.5-7.6,7.5-12.1C32,3.8,28.2,0,23.6,0z"/>
+    </svg>
+  </div>
+</div>
+
+<audio id="bg-song"  src="Amr Diab - Youm Matabelna _ عمرو دياب - يوم ما اتقابلنا(MP3_160K).mp3" loop preload="auto"></audio>
+<button id="music-btn" onclick="toggleMusic()" title="الموسيقى">🎵</button>
+
+<script>
+  // custom heart cursor follow
+  const cursorHeart = document.getElementById('cursor-heart');
+  document.addEventListener('mousemove', (e)=>{
+    cursorHeart.style.left = e.clientX + 'px';
+    cursorHeart.style.top = e.clientY + 'px';
+    spawnTrailHeart(e.clientX, e.clientY);
+  });
+
+  let lastTrail = 0;
+  function spawnTrailHeart(x,y){
+    const now = Date.now();
+    if(now - lastTrail < 40) return;
+    lastTrail = now;
+    const h = document.createElementNS('http://www.w3.org/2000/svg','svg');
+    h.setAttribute('viewBox','0 0 32 29.6');
+    h.classList.add('trail-heart');
+    h.style.left = (x - 7) + 'px';
+    h.style.top = (y - 7) + 'px';
+    const path = document.createElementNS('http://www.w3.org/2000/svg','path');
+    path.setAttribute('fill', Math.random() > 0.5 ? '#ff8ba0' : '#d8ad4d');
+    path.setAttribute('d','M23.6,0c-3.4,0-6.3,2.1-7.6,5.1C14.7,2.1,11.8,0,8.4,0C3.8,0,0,3.8,0,8.4c0,4.5,3.2,8.2,7.5,12.1c1.9,1.7,4,3.6,6.3,5.7l2.2,2l0-0.1l0,0.1l2.2-2c2.3-2.1,4.4-4,6.3-5.7c4.3-3.9,7.5-7.6,7.5-12.1C32,3.8,28.2,0,23.6,0z');
+    h.appendChild(path);
+    document.body.appendChild(h);
+    let opacity = 0.85, ty = 0;
+    const anim = setInterval(()=>{
+      opacity -= 0.04;
+      ty -= 1.4;
+      h.style.transform = `translateY(${ty}px) scale(${0.6+opacity*0.5})`;
+      h.style.opacity = opacity;
+      if(opacity <= 0){
+        clearInterval(anim);
+        h.remove();
+      }
+    }, 30);
+  }
+
+  // ambient floating hearts in background
+  function spawnAmbient(){
+    const wrap = document.body;
+    const h = document.createElementNS('http://www.w3.org/2000/svg','svg');
+    h.setAttribute('viewBox','0 0 32 29.6');
+    h.classList.add('ambient-heart');
+    const size = 10 + Math.random()*22;
+    h.style.width = size+'px';
+    h.style.height = (size*0.9)+'px';
+    h.style.left = Math.random()*100 + 'vw';
+    const dur = 8 + Math.random()*8;
+    h.style.animationDuration = dur + 's';
+    const path = document.createElementNS('http://www.w3.org/2000/svg','path');
+    path.setAttribute('fill', Math.random() > 0.5 ? '#c8283f' : '#d8ad4d');
+    path.setAttribute('d','M23.6,0c-3.4,0-6.3,2.1-7.6,5.1C14.7,2.1,11.8,0,8.4,0C3.8,0,0,3.8,0,8.4c0,4.5,3.2,8.2,7.5,12.1c1.9,1.7,4,3.6,6.3,5.7l2.2,2l0-0.1l0,0.1l2.2-2c2.3-2.1,4.4-4,6.3-5.7c4.3-3.9,7.5-7.6,7.5-12.1C32,3.8,28.2,0,23.6,0z');
+    h.appendChild(path);
+    wrap.appendChild(h);
+    setTimeout(()=>h.remove(), dur*1000 + 500);
+  }
+  setInterval(spawnAmbient, 700);
+
+  const PASSWORD = "1102007";
+  function tryUnlock(){
+    const val = document.getElementById('pass-input').value.trim();
+    const err = document.getElementById('gate-error');
+    if(val === PASSWORD){
+      err.textContent = '';
+      document.getElementById('gate-screen').style.display='none';
+      document.getElementById('letter-screen').style.display='flex';
+      const btn = document.getElementById('music-btn');
+      btn.style.display = 'flex';
+      const song = document.getElementById('bg-song');
+      song.volume = 0.55;
+      song.play().then(()=>{
+        btn.textContent = '⏸';
+        btn.classList.add('playing');
+      }).catch(()=>{
+        btn.textContent = '🎵';
+      });
+    } else {
+      err.textContent = 'مش هي يا قمر... جربي تاني ❤️';
+    }
+  }
+
+  function toggleMusic(){
+    const song = document.getElementById('bg-song');
+    const btn = document.getElementById('music-btn');
+    if(song.paused){
+      song.play();
+      btn.textContent = '⏸';
+      btn.classList.add('playing');
+    } else {
+      song.pause();
+      btn.textContent = '🎵';
+      btn.classList.remove('playing');
+    }
+  }
+  document.getElementById('pass-input').addEventListener('keydown', (e)=>{
+    if(e.key === 'Enter') tryUnlock();
+  });
+</script>
+</body>
+</html>
